@@ -1,0 +1,433 @@
+:root {
+  --vidro: rgba(13, 20, 29, 0.76);
+  --vidro-forte: rgba(8, 13, 19, 0.9);
+  --borda: rgba(255, 255, 255, 0.1);
+  --texto-suave: #a7b6c7;
+  --destaque: #7cc4ff;
+  --sombra: 0 24px 60px -30px rgba(0, 0, 0, 0.9);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(1100px 700px at 82% -10%, #16324a 0%, transparent 55%),
+    radial-gradient(900px 600px at 0% 100%, #142536 0%, transparent 50%),
+    #081018;
+  color: #eef4fb;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a {
+  color: #9fc7ea;
+}
+
+/* ---------- fundo com carrossel de fotografias ---------- */
+
+.carrossel-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.carrossel-fundo .carousel-inner,
+.carrossel-fundo .carousel-item {
+  height: 100%;
+}
+
+.carrossel-fundo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: aparecer 1.2s ease both;
+}
+
+.carrossel-fundo .fundo-vazio {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 30% 20%, #1d3a55, #0a121b 70%);
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: scale(1.03); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.fundo-veu {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 22% 0%, rgba(38, 84, 122, 0.28) 0%, transparent 55%),
+    linear-gradient(180deg, rgba(5, 9, 14, 0.32) 0%, rgba(5, 9, 14, 0.56) 40%, rgba(4, 8, 12, 0.88) 100%);
+}
+
+.topo-site,
+main,
+.rodape-site {
+  position: relative;
+  z-index: 2;
+}
+
+.topo-site {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+/* ---------- barras de navegação ---------- */
+
+.navbar-vidro,
+.navbar-fotos {
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+
+.navbar-vidro {
+  background: rgba(8, 13, 19, 0.88);
+  border-bottom: 1px solid var(--borda);
+}
+
+.navbar-fotos {
+  background: rgba(17, 26, 37, 0.92);
+  border-bottom: 1px solid var(--borda);
+}
+
+.navbar-fotos .navbar-nav .nav-link,
+.navbar-vidro .navbar-nav .nav-link {
+  color: rgba(238, 244, 251, 0.72);
+}
+
+.navbar-fotos .navbar-nav .nav-link:hover,
+.navbar-vidro .navbar-nav .nav-link:hover,
+.navbar-fotos .navbar-nav .nav-link:focus,
+.navbar-vidro .navbar-nav .nav-link:focus {
+  color: #fff;
+}
+
+.navbar-fotos .nav-link.dropdown-toggle {
+  font-size: 0.875rem;
+}
+
+.navbar-vidro .nav-link.active {
+  color: #fff;
+  font-weight: 500;
+}
+
+.navbar-fotos .dropdown-menu {
+  --bs-dropdown-bg: rgba(13, 20, 29, 0.98);
+  --bs-dropdown-link-hover-bg: rgba(124, 196, 255, 0.14);
+  max-height: min(70vh, 420px);
+  overflow-y: auto;
+  border: 1px solid var(--borda);
+}
+
+.procura-campo {
+  min-width: 200px;
+  max-width: 320px;
+}
+
+.procura-campo .form-control,
+.procura-campo .input-group-text {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--borda);
+  color: #eef4fb;
+}
+
+.procura-campo .form-control::placeholder {
+  color: rgba(238, 244, 251, 0.45);
+}
+
+.procura-campo .form-control:focus {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(124, 196, 255, 0.5);
+  box-shadow: none;
+}
+
+/* ---------- cartões translúcidos ---------- */
+
+.cartao-vidro {
+  background: linear-gradient(158deg, rgba(23, 35, 49, 0.86), rgba(10, 16, 24, 0.8));
+  border: 1px solid var(--borda);
+  border-radius: 1.25rem;
+  box-shadow: var(--sombra);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+.cartao-vidro .card-header,
+.cartao-vidro .card-footer {
+  border-color: var(--borda);
+}
+
+/* ---------- herói do tempo ---------- */
+
+.rotulo {
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.valor {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.temperatura-atual {
+  font-size: clamp(4rem, 11vw, 6.8rem);
+  font-weight: 200;
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.icone-herói {
+  filter: drop-shadow(0 14px 34px rgba(124, 196, 255, 0.24));
+}
+
+.texto-suave {
+  color: var(--texto-suave) !important;
+}
+
+/* ---------- previsão ---------- */
+
+.cartao-dia {
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.cartao-dia:hover {
+  transform: translateY(-3px);
+  border-color: rgba(124, 196, 255, 0.35);
+}
+
+.icone-dia {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.hora-cartao {
+  min-width: 92px;
+  padding: 0.7rem 0.5rem;
+  text-align: center;
+  border-radius: 0.9rem;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--borda);
+  font-variant-numeric: tabular-nums;
+}
+
+#previsaoHoras::-webkit-scrollbar {
+  height: 8px;
+}
+
+#previsaoHoras::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 99px;
+}
+
+#previsaoHoras::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 99px;
+}
+
+/* ---------- gráficos ---------- */
+
+.grafico {
+  position: relative;
+  height: 260px;
+}
+
+.grafico-baixo {
+  height: 210px;
+}
+
+.posicao-gauge {
+  position: relative;
+  width: 168px;
+  height: 168px;
+  margin: 1.4rem auto 1rem;
+}
+
+.posicao-gauge canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.centro-gauge {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.centro-gauge span {
+  font-size: 2.6rem;
+  font-weight: 300;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.centro-gauge small {
+  margin-top: 0.3rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+/* ---------- galeria ---------- */
+
+.cartao-galeria {
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.cartao-galeria .card-img-top {
+  height: 220px;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cartao-galeria:hover .card-img-top {
+  transform: scale(1.045);
+}
+
+#carrosselGaleria .carousel-item img {
+  height: min(62vh, 560px);
+  width: 100%;
+  object-fit: cover;
+}
+
+/* ---------- mapa ---------- */
+
+#mapa {
+  height: min(72vh, 680px);
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #0d1620;
+}
+
+.leaflet-container {
+  background: #0d1620;
+  font-family: inherit;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #0e1720;
+  color: #eaf2fa;
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.8);
+}
+
+.leaflet-popup-content {
+  margin: 0.8rem 1rem;
+}
+
+.leaflet-container a.leaflet-popup-close-button {
+  color: #9fb6ca;
+}
+
+.btn-camada.active {
+  color: #081018;
+  background: #eef4fb;
+  border-color: #eef4fb;
+}
+
+/* ---------- geral ---------- */
+
+.rodape-site {
+  margin-top: 3rem;
+  padding: 1.5rem 0;
+  background: rgba(7, 11, 16, 0.92);
+  border-top: 1px solid var(--borda);
+  color: var(--texto-suave);
+}
+
+.rodape-site a {
+  color: #9fc7ea;
+  text-decoration: none;
+}
+
+.rodape-site a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.list-group-item {
+  background: transparent;
+  border-color: var(--borda);
+  color: #eef4fb;
+}
+
+.list-group-item-action:hover,
+.list-group-item-action:focus {
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+}
+
+#detalhesClima .list-group-item {
+  padding-inline: 0;
+}
+
+#detalhesClima .list-group-item:last-child {
+  border-bottom: 0;
+}
+
+.offcanvas {
+  --bs-offcanvas-bg: #0b131c;
+}
+
+.btn-primary {
+  --bs-btn-bg: #2f6f9f;
+  --bs-btn-border-color: #2f6f9f;
+  --bs-btn-hover-bg: #3c85bd;
+  --bs-btn-hover-border-color: #3c85bd;
+  --bs-btn-active-bg: #2a628c;
+  --bs-btn-active-border-color: #2a628c;
+}
+
+.progress {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+hr {
+  opacity: 0.14;
+}
+
+@media (max-width: 575.98px) {
+  .temperatura-atual {
+    font-size: 4.2rem;
+  }
+
+  .grafico {
+    height: 225px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -1,15 +1,32 @@
-# a38644 Tempo
+# Céu Aberto · a38644 Tempo
 
-Página de tempo feita em HTML, CSS e JavaScript puros (sem framework nem build).
-Mostra a cidade, a temperatura, o estado do tempo e uma fotografia de fundo,
-com pesquisa para mudar de cidade.
+Trabalho de Bootstrap (Desenvolvimento Web): página de meteorologia em HTML, CSS e
+JavaScript, com Bootstrap 5 por CDN. Não há build nem framework de JS.
 
-## APIs usadas
+## Páginas
 
-| API | Endpoint | Para quê |
+| Ficheiro | O que mostra |
+|---|---|
+| `index.html` | tempo atual, previsão por horas e por dias, qualidade do ar, pesquisa de cidade |
+| `galeria.html` | galeria de fotografias de cidades |
+| `mapa.html` | mapa interativo com camadas de meteorologia |
+
+## Bibliotecas
+
+| Biblioteca | Versão | Para quê |
 |---|---|---|
-| OpenWeather | `/data/2.5/weather` | temperatura, sensação, humidade, vento, hora local e ícone |
-| Unsplash | `/search/photos` | fotografia da cidade para o fundo |
+| Bootstrap | 5.3.8 | grelha, cards, carousel, offcanvas, tema escuro (`data-bs-theme`) |
+| Bootstrap Icons | 1.11.3 | ícones da interface |
+| Leaflet | 1.9.4 | mapa da página `mapa.html` |
+| Chart.js | 4.4.7 | gráficos da previsão |
+
+## APIs
+
+| API | Endpoints | Para quê |
+|---|---|---|
+| OpenWeather | `/data/2.5/weather`, `/forecast`, `/air_pollution`, `/geo/1.0` | tempo atual, previsão, qualidade do ar, geocodificação |
+| OpenWeather Maps | `/map/{camada}` | camadas (nuvens, temperatura, vento, precipitação) |
+| Unsplash | `/search/photos` | fotografia de fundo da cidade |
 
 ## Como abrir
 
@@ -23,10 +40,11 @@ Depois abrir <http://localhost:8080>.
 
 ## Notas de implementação
 
+- As chaves do OpenWeather e do Unsplash estão no `app.js`. São chaves públicas por
+  natureza (os pedidos saem do browser), mas convém ficar de olho no consumo.
+- 28 cidades têm fotografia escolhida à mão em `dados.js`; as restantes vão à API do Unsplash.
 - O ícone do OpenWeather é usado como `mask` e pintado com `background-color`, para
   acompanhar a cor do tema (o PNG original é cinzento-escuro e desaparecia no fundo).
-- O fundo muda com o tempo (paleta por estado) e com a cidade (fotografia do Unsplash).
-- 28 cidades têm fotografia escolhida à mão; as restantes são pedidas à API do Unsplash.
-- A access key do Unsplash está no `index.html` (é pública por natureza). A secret key não é usada.
+- O fundo muda com o estado do tempo (paleta por estado) e com a cidade (fotografia).
 - As respostas assíncronas são marcadas com um contador, para uma pesquisa rápida não ser
   sobreposta por um pedido antigo.

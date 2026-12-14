@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galeria · Céu Aberto</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⛅</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <div id="carrosselFundo" class="carrossel-fundo carousel slide" aria-hidden="true">
+    <div class="carousel-inner"></div>
+  </div>
+  <div class="fundo-veu" aria-hidden="true"></div>
+
+  <header id="topo" class="topo-site"></header>
+
+  <main id="painelGaleria" class="container py-4 py-lg-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+      <div>
+        <p class="rotulo mb-1">Fotografias</p>
+        <h1 class="h2 mb-1">Aldeias, cidades e países</h1>
+        <p class="texto-suave mb-0">
+          A segunda barra de navegação escolhe as fotografias de fundo.
+          Aqui pode explorar cada lugar e abrir a galeria completa.
+        </p>
+      </div>
+      <div class="btn-group" role="group" aria-label="Categorias da galeria">
+        <button type="button" class="btn btn-outline-light" data-categoria-galeria="aldeias">Aldeias</button>
+        <button type="button" class="btn btn-outline-light" data-categoria-galeria="cidades">Cidades</button>
+        <button type="button" class="btn btn-outline-light" data-categoria-galeria="paises">Países</button>
+        <button type="button" class="btn btn-outline-light" data-categoria-galeria="todas">Todas</button>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-end gap-2 mb-3">
+      <h2 class="h4 mb-0" id="tituloGaleria">Cidades</h2>
+      <span class="small texto-suave" id="contagemGaleria"></span>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4" id="grelhaGaleria"></div>
+  </main>
+
+  <footer id="rodape" class="rodape-site"></footer>
+
+  <div class="modal fade" id="modalGaleria" tabindex="-1" aria-labelledby="tituloModalGaleria" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+      <div class="modal-content border-0 bg-dark">
+        <div class="modal-header border-secondary-subtle">
+          <h2 class="modal-title h5" id="tituloModalGaleria">Fotografias</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body p-0">
+          <div id="carrosselGaleria" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner"></div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carrosselGaleria" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Anterior</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carrosselGaleria" data-bs-slide="next">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Seguinte</span>
+            </button>
+          </div>
+        </div>
+        <div class="modal-footer justify-content-between border-secondary-subtle">
+          <small class="texto-suave" id="creditoModal"></small>
+          <a class="btn btn-sm btn-primary" id="linkTempoModal" href="index.html">
+            <i class="bi bi-cloud-sun me-1" aria-hidden="true"></i>Ver tempo
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="dados.js"></script>
+  <script src="app.js"></script>
+  <script src="galeria.js"></script>
+</body>
+</html>
